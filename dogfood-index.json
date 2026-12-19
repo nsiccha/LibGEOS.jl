@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "prepared_at": "2026-12-12T21:39:34Z",
+  "prepared_at": "2026-12-19T21:36:46Z",
   "line": {
     "repo": "nsiccha/LibGEOS.jl",
     "ref": "dogfood",
@@ -20,8 +20,8 @@
       "upstream_refs": [],
       "draft": {
         "title": "Allow CEnum 1",
-        "body": "CEnum 1.0.0 was registered in General on 14 October 2026. LibGEOS 0.9.7 declares\n\n```toml\n[compat]\nCEnum = \"0.2, 0.3, 0.4, 0.5\"\n```\n\nso every environment that contains LibGEOS is held at CEnum 0.5.\n\n### Request\n\nWiden the bound to `CEnum = \"0.2, 0.3, 0.4, 0.5, 1\"` and tag a release.\n\n### What CEnum 1 changes\n\nThe release lists four breaking changes: Julia 1.6 or later is required; arithmetic and bitwise operators that mix a `@cenum` value with an integer follow Julia's integer promotion rules, and shifts keep the type of the left operand; `hash(x)` equals `hash(Integer(x))`; and a value without a name prints as `T(value)`.\n\nLibGEOS uses CEnum for the twelve `@cenum` definitions in `src/generated/libgeos_api.jl`.\n\n### What was checked\n\n- With only the compat bound changed ([commit](https://github.com/nsiccha/LibGEOS.jl/commit/b12f8d801ece9e957342992e53c8223e9ee8894f)), LibGEOS 0.9.7 precompiles with `Pkg.precompile(strict = true)` and loads with CEnum 1.0.0 on Julia 1.10.12, Linux x86_64. In the same session the area of a triangular polygon came out right.\n- Not checked: the package's own test suite with CEnum 1, and whether any code relies on the old operator behaviour. CI on a pull request would settle the first.\n\nThe one-line change is the commit linked above, if a pull request is welcome.\n",
-        "prepared_at": "2026-12-12T21:13:22Z"
+        "body": "CEnum 1.0.0 was registered in General on 13 October 2026. LibGEOS 0.9.7 declares\n\n```toml\n[compat]\nCEnum = \"0.2, 0.3, 0.4, 0.5\"\n```\n\nso every environment that contains LibGEOS is held at CEnum 0.5.\n\n### Request\n\nWiden the bound to `CEnum = \"0.2, 0.3, 0.4, 0.5, 1\"` and tag a release.\n\n### What CEnum 1 changes\n\nThe release lists four breaking changes: Julia 1.6 or later is required; arithmetic and bitwise operators that mix a `@cenum` value with an integer follow Julia's integer promotion rules, and shifts keep the type of the left operand; `hash(x)` equals `hash(Integer(x))`; and a value without a name prints as `T(value)`.\n\nLibGEOS uses CEnum for the twelve `@cenum` definitions in `src/generated/libgeos_api.jl`.\n\n### What was checked\n\n- With only the compat bound changed ([commit](https://github.com/nsiccha/LibGEOS.jl/commit/b12f8d801ece9e957342992e53c8223e9ee8894f)), LibGEOS 0.9.7 precompiles and loads with CEnum 1.0.0 on Julia 1.10.12, Linux x86_64.\n- The test suite passes with CEnum 1.0.0 pinned once Makie is left out: 1997 passed and 3 broken, the existing `@test_broken` cases, with GEOS_jll 3.15.1. For that run Makie was taken out of the test target and of the import in `test/test_geo_interface.jl`, and the nine `Makie.plot` lines there were removed (eight plot calls and one `@test_broken`); the tests were otherwise unchanged.\n- The full test environment cannot use CEnum 1 yet. Makie 0.23 and 0.24 need FreeType 3 or 4, and FreeType 4.1.1 allows CEnum up to 0.5; https://github.com/JuliaGraphics/FreeType.jl/pull/50 would lift that. Until then CI here resolves CEnum 0.5, the Makie extension cannot be loaded together with CEnum 1, and the wider bound helps environments without Makie.\n- Not checked: whether any code relies on the old operator behaviour in a way the tests do not cover.\n\nThe one-line change is the commit linked above, if a pull request is welcome.\n",
+        "prepared_at": "2026-12-13T01:13:56Z"
       },
       "fix": {
         "originals": [
